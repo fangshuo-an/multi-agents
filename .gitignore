@@ -1,0 +1,20 @@
+# Godot 4+ 编辑器缓存与导入数据
+.godot/
+.import/
+*.translation
+
+# 导出产物
+/build/
+/export/
+export_presets.cfg
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+
+# Godot C# / Mono（当前项目为 GDScript，保留占位）
+.mono/
+data_*/
+mono_crash.*.json
