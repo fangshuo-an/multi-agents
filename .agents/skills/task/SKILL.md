@@ -12,7 +12,7 @@ description: >-
 
 ## 执行步骤
 
-1. **检查上下文**：阅读 `.agents/TASK.md`、`.agents/HISTORY.md`，并按需只读查看相关源码，确定下一个递增的 `Task ID`（如 `T-001`、`T-002`）。
+1. **检查上下文**：阅读 `.agents/TASK.md`、`.agents/HISTORY.md`，并按需只读查看相关源码，确定下一个递增的 `Task ID`。
 2. **确认与拆解**：结合 `AGENTS.md` 中的协作规范设计实现方案；若存在影响架构的关键歧义，先简短向用户确认后再派发。
 3. **仅写入 `.agents/TASK.md`**：覆盖更新 `.agents/TASK.md`，保持标准模板并填齐以下内容：
    - `Task ID`：递增编号
