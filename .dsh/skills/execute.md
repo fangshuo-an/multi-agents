@@ -1,6 +1,6 @@
 ---
 name: execute
-description: 执行 .agent/TASK.md 的任务卡：严格按白名单最小实现、遇阻立即熔断上报，完成或阻塞后覆盖写 .agent/REPORT.md
+description: 执行 .agents/TASK.md 的任务卡：严格按白名单最小实现、遇阻立即熔断上报，完成或阻塞后覆盖写 .agents/REPORT.md
 whenToUse: 用户希望按仓库的双 Agent 协议执行当前任务卡时
 ---
 
@@ -10,7 +10,7 @@ whenToUse: 用户希望按仓库的双 Agent 协议执行当前任务卡时
 
 ## 执行步骤
 
-1. **最小范围阅读**：只读 `AGENTS.md`、`.agent/TASK.md`、白名单文件及其直接依赖；仅在需要背景时读 `.agent/HISTORY.md`（只读）。禁止无目的扫描无关文件。
+1. **最小范围阅读**：只读 `AGENTS.md`、`.agents/TASK.md`、白名单文件及其直接依赖；仅在需要背景时读 `.agents/HISTORY.md`（只读）。禁止无目的扫描无关文件。
 2. **先检查状态与前提**：
    - `Status` 为 `IDLE`、`DONE` 或第 1 节无实质内容 → 直接回复「暂无待执行任务」，不改代码、不写 REPORT。
    - `Status` 为 `NEEDS_FIX` → 优先逐条处理「5. 审查与返工意见」。
@@ -25,10 +25,10 @@ whenToUse: 用户希望按仓库的双 Agent 协议执行当前任务卡时
      - 总验证/修复轮次超过 **3 轮**仍未通过，**立即停手**。
      - 发现必须改动白名单以外的文件，或需要修改公共接口/架构设计，**立即停手**。
 5. **写入交付或阻塞报告**：
-   - 覆盖更新 `.agent/REPORT.md`（保留标准模板结构）：
+   - 覆盖更新 `.agents/REPORT.md`（保留标准模板结构）：
      - 正常完成：`Status: COMPLETED`，列出改动文件、简明实现摘要、验收命令与原始输出摘要。
      - 触发熔断：`Status: BLOCKED`，在第 4 节清晰写明 **① 具体卡点/矛盾 ② 已尝试步骤与原始报错日志 ③ 需要 Architect 拍板的问题**（不要擅自替 Architect 做决定）。
-   - **严禁修改 `.agent/TASK.md` 和 `.agent/HISTORY.md`**。
-6. **简短收尾**：更新 `.agent/REPORT.md` 后立刻结束回复，告知用户已完成或已阻塞等待 Architect 决策。
+   - **严禁修改 `.agents/TASK.md` 和 `.agents/HISTORY.md`**。
+6. **简短收尾**：更新 `.agents/REPORT.md` 后立刻结束回复，告知用户已完成或已阻塞等待 Architect 决策。
 
 额外参数会紧跟在 `/execute` 之后，作为本次执行的补充说明处理。
