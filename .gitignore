@@ -3,3 +3,10 @@
 Thumbs.db
 desktop.ini
 *.tmp
+
+# 双 Agent 本地运行态文件与验证日志
+/.agents/PLAN.md
+/.agents/TASK.md
+/.agents/REPORT.md
+/.agents/HISTORY.md
+/log/
